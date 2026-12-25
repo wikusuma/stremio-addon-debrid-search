@@ -105,6 +105,3 @@ dist
 
 # VS-Code folder
 .vscode
-
-# Keep single pnpm lockfile for Beamup Herokuish buildpack
-package-lock.json
