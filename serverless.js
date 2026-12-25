@@ -89,6 +89,18 @@ function handleError(err, res) {
 }
 
 export default function (req, res) {
+    if (!process.env.ADDON_URL && req.headers) {
+        const rawHost = req.headers['x-forwarded-host'] || req.headers.host
+        if (rawHost) {
+            const host = String(rawHost).split(',')[0].trim()
+            const forwardedProto = req.headers['x-forwarded-proto']
+            const proto = forwardedProto
+                ? String(forwardedProto).split(',')[0].trim()
+                : (req.socket && req.socket.encrypted ? 'https' : 'http')
+            process.env.ADDON_URL = `${proto}://${host}`
+        }
+    }
+
     router(req, res, function () {
         res.statusCode = 404;
         res.end();

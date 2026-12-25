@@ -20,6 +20,7 @@ builder.defineCatalogHandler((args) => {
         if (args.id == 'debridsearch') {
             if (!((args.config?.DebridProvider && args.config?.DebridApiKey) || args.config?.DebridLinkApiKey)) {
                 reject(new Error('Invalid Debrid configuration: Missing configs'))
+                return
             }
 
             // Search catalog request
@@ -88,7 +89,7 @@ builder.defineStreamHandler(args => {
                     .catch(err => reject(err))
                 break
             default:
-                results = resolve({ streams: [] })
+                resolve({ streams: [] })
                 break
         }
     })
